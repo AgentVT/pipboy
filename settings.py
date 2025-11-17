@@ -305,6 +305,8 @@ PERKS = [
 # Detect if running on a Raspberry Pi
 PI = False
 PI_MODEL = None
+PLATFORM = "PC"  # Default platform
+
 if os.name == "posix":
     try:
         with open('/proc/device-tree/model', 'r') as f:
@@ -312,28 +314,35 @@ if os.name == "posix":
             if 'Raspberry Pi' in model:
                 PI = True
                 PI_MODEL = model.strip()
-                print(f"Detected: {PI_MODEL}")
+                PLATFORM = PI_MODEL
     except:
         # Fallback detection
         if os.path.exists('/sys/firmware/devicetree/base/model'):
             PI = True
-        else:
-            PI = False
-else:
-    PI = False
+            PLATFORM = "Raspberry Pi (Unknown Model)"
+
+# Performance settings - defaults optimized for PC/Pi 4/Pi 5
+# These will be adjusted automatically for older Pi models
+frame_per_second = 32
+waveform_rate = 48
+waveform_frequency = 48000  # All your OGG files should be this rate to keep things in sync
 
 # Raspberry Pi 3 Performance Optimizations
 # Automatically adjust settings for better performance on older Pi models
 if PI and PI_MODEL and 'Raspberry Pi 3' in PI_MODEL:
+    print(f"Detected: {PI_MODEL}")
     print("Applying Raspberry Pi 3 performance optimizations...")
-    # Reduce frame rate for smoother performance on Pi 3
     frame_per_second = 24  # Reduced from default 32
-    # Reduce waveform processing for radio module
     waveform_rate = 32  # Reduced from default 48
-    waveform_fps = 8  # Reduced for better performance
-    print(f"  - Frame rate set to {frame_per_second} FPS")
-    print(f"  - Waveform optimization enabled")
+    print(f"  - Frame rate: {frame_per_second} FPS")
+    print(f"  - Waveform rate: {waveform_rate}")
     print("  - For better performance, consider setting LOAD_CACHED_MAP = True after first run")
+elif PI:
+    print(f"Detected: {PI_MODEL}")
+    print(f"Using default performance settings (optimized for Pi 4/5)")
+else:
+    print(f"Platform: {PLATFORM}")
+    print(f"Running with PC settings: {frame_per_second} FPS")
 
 pygame.font.init()
 RobotoB = {}
@@ -395,16 +404,13 @@ glitch_next = 0
 # # Generate waveforms at song load
 # do_not_use_cache = True
 
-# Set the target frames_per_second
-frame_per_second = 32
+# Calculate dependent performance values
+# These are calculated from frame_per_second and waveform_rate set above
 fps_rate = (1/frame_per_second)
-
-# Waveform related:
-waveform_frequency = 48000  # All your OGG files should be this rate to keep things in sync
 
 # This is the amount of pixel scrolling the waveform does per frame. It is basically a zoom control
 # A setting of 250 is the max, and close to a real-time view
-waveform_rate = 48
+# waveform_rate is set above (48 for PC/Pi4/5, 32 for Pi 3)
 
 # Setting this value too high will greatly delay song waveform generation
 waveform_fps = int(frame_per_second / 2)

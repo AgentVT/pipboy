@@ -1,9 +1,34 @@
+# Python
 *.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+lib/
+
+# IDE
 .project
 .pydevproject
 .settings
-lib
-venv
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# User-specific runtime files (different on PC vs Pi)
+saved.py
+map.cache
+
+# Waveform cache
+*.waveform
 *.mp3
 sounds/radio/03_DCR/desktop.ini
 sounds/radio/03_DCR/**

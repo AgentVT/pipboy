@@ -2,6 +2,8 @@
 
 This guide provides specific instructions for setting up and running pypboy on a Raspberry Pi 3 Model B/B+.
 
+> **💡 Tip:** Want to develop and test on your PC first? See [DEVELOPMENT.md](DEVELOPMENT.md) for setting up a parallel PC development environment for faster iteration!
+
 ## Hardware Requirements
 
 - Raspberry Pi 3 Model B or B+

@@ -9,7 +9,9 @@
 
 ## Installation
 
-#### For Raspberry Pi 3 users: See [RASPBERRY_PI_3.md](RASPBERRY_PI_3.md) for detailed Pi 3 specific instructions and optimizations.
+#### 💻 Want to develop/test on PC first? See [DEVELOPMENT.md](DEVELOPMENT.md) for parallel PC and Pi development workflow!
+
+#### 🥧 For Raspberry Pi 3 users: See [RASPBERRY_PI_3.md](RASPBERRY_PI_3.md) for detailed Pi 3 specific instructions and optimizations.
 
 #### These installation instructions _assume_ that you're running on a Raspberry Pi running Raspberry Pi OS
 
