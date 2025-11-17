@@ -9,6 +9,8 @@
 
 ## Installation
 
+#### For Raspberry Pi 3 users: See [RASPBERRY_PI_3.md](RASPBERRY_PI_3.md) for detailed Pi 3 specific instructions and optimizations.
+
 #### These installation instructions _assume_ that you're running on a Raspberry Pi running Raspberry Pi OS
 
 To download and install dependencies required to run, run the following in a terminal (or remotely via SSH).

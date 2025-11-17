@@ -304,10 +304,36 @@ PERKS = [
 
 # Detect if running on a Raspberry Pi
 PI = False
+PI_MODEL = None
 if os.name == "posix":
-    PI = True
+    try:
+        with open('/proc/device-tree/model', 'r') as f:
+            model = f.read()
+            if 'Raspberry Pi' in model:
+                PI = True
+                PI_MODEL = model.strip()
+                print(f"Detected: {PI_MODEL}")
+    except:
+        # Fallback detection
+        if os.path.exists('/sys/firmware/devicetree/base/model'):
+            PI = True
+        else:
+            PI = False
 else:
-    PI - False
+    PI = False
+
+# Raspberry Pi 3 Performance Optimizations
+# Automatically adjust settings for better performance on older Pi models
+if PI and PI_MODEL and 'Raspberry Pi 3' in PI_MODEL:
+    print("Applying Raspberry Pi 3 performance optimizations...")
+    # Reduce frame rate for smoother performance on Pi 3
+    frame_per_second = 24  # Reduced from default 32
+    # Reduce waveform processing for radio module
+    waveform_rate = 32  # Reduced from default 48
+    waveform_fps = 8  # Reduced for better performance
+    print(f"  - Frame rate set to {frame_per_second} FPS")
+    print(f"  - Waveform optimization enabled")
+    print("  - For better performance, consider setting LOAD_CACHED_MAP = True after first run")
 
 pygame.font.init()
 RobotoB = {}
